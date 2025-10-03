@@ -11,7 +11,9 @@ const stage = new Konva.Stage({
 const layer = new Konva.Layer();
 stage.add(layer);
 
+// Lemon shape
 const lemon = new Konva.Line({
+  // Offset so lemon x and y coordinates are at its center
   offsetX: 300,
   offsetY: 100,
   x: stage.width()/ 2,
@@ -21,12 +23,11 @@ const lemon = new Konva.Line({
   stroke: 'black',
   strokeWidth: 5,
   closed: true,
-  // round butt or square
   tension: 0.3,
   draggable: true
 });
 
-// Change mous to point to select
+// Change mouse from select to pointer only if hover over shape
 lemon.on('mouseover', (e) => {
   e.target.getStage().container().style.cursor = 'pointer';
 });
@@ -35,15 +36,17 @@ lemon.on('mouseout', (e) => {
   e.target.getStage().container().style.cursor = 'default';
 });
 
-const angularSpeed = 270;
+// Animation to make lemon wiggle when selected
+// Tweak period and angularSpeed to fit vision
+const angularSpeed = 360;
+const period = 500;
 const anim = new Konva.Animation(function(frame) {
-const period = 1000;
-const rotateTime = Math.sin(frame.time * 4 * Math.PI / period);
+const rotateTime = Math.sin(frame.time * 2 * Math.PI / period);
 const angleDiff = (rotateTime * angularSpeed) / 100;
 lemon.rotate(angleDiff);
 }, layer);
 
-
+// Enlarge lemon when selected (like picking it up)
 lemon.on('mousedown', (e) => {
   lemon.scale({x: 1.5, y: 1.5});
   anim.start();
@@ -53,7 +56,6 @@ lemon.on('mouseup', (e) => {
   lemon.scale({x: 1, y: 1});
   anim.stop();
 });
-
 
 // add the shape to the layer
 layer.add(lemon);
